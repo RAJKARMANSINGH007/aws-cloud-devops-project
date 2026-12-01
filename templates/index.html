@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Resource Monitoring Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">AWS / DEVOPS PORTFOLIO PROJECT</p>
+      <h1>Cloud Resource Monitoring Dashboard</h1>
+      <p>Python + Flask application prepared for Docker deployment on an AWS EC2 Linux virtual machine.</p>
+      <span class="status">● Server Online</span>
+    </section>
+    <section class="grid">
+      <article><span>CPU Usage</span><strong id="cpu">{{ stats.cpu }}%</strong></article>
+      <article><span>Memory Usage</span><strong id="memory">{{ stats.memory }}%</strong></article>
+      <article><span>Disk Usage</span><strong id="disk">{{ stats.disk }}%</strong></article>
+      <article><span>Uptime</span><strong id="uptime">{{ stats.uptime }}</strong></article>
+    </section>
+    <section class="details">
+      <h2>Instance Information</h2>
+      <div><span>Hostname</span><b>{{ stats.hostname }}</b></div>
+      <div><span>Operating System</span><b>{{ stats.os }}</b></div>
+      <div><span>Python</span><b>{{ stats.python }}</b></div>
+      <div><span>Last Updated</span><b id="time">{{ stats.time }}</b></div>
+    </section>
+    <footer>Built for hands-on Cloud Computing & DevOps practice</footer>
+  </main>
+<script>
+async function refreshStats(){
+  try {
+    const r = await fetch('/api/stats'); const s = await r.json();
+    document.getElementById('cpu').textContent=s.cpu+'%';
+    document.getElementById('memory').textContent=s.memory+'%';
+    document.getElementById('disk').textContent=s.disk+'%';
+    document.getElementById('uptime').textContent=s.uptime;
+    document.getElementById('time').textContent=s.time;
+  } catch(e) {}
+}
+setInterval(refreshStats, 3000);
+</script>
+</body>
+</html>
